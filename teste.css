@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* para centralizar verticalmente */
+}
+
+
+
+.container {
+    /* justify-content: center; */
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2em;
+    height: 2em;
+    justify-items: center;
+}
+
+.img {
+    height: 200px;
+}

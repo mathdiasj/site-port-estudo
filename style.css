@@ -1,0 +1,619 @@
+:root {
+  --cor-fundo: #FFFFFF;
+  --cor-texto: #ffffff;
+  --cor-destaque: #E0E0E0;
+  --cor-preto: #000000;
+  --fonte-serif: 'Playfair Display', serif;
+  --font-sans: sans-serif;
+}
+
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black; /* fundo da introdução */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader img {
+  width: 150px; /* ou o tamanho desejado */
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  display: none; /* Adicione esta linha para garantir que ele suma completamente */
+}
+
+
+body {
+  font-family: var(--fonte-serif);
+  background-color: black;
+  color: var(--cor-texto);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+a {
+  color: var(--cor-texto);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--cor-destaque);
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-serif);
+  font-weight: normal;
+  margin-bottom: 1em;
+  color: var(--cor-texto);
+  word-spacing: 0.2em;
+}
+
+h2 {
+  font-size: 2.5em;
+}
+
+h1 {
+  font-size: 3.5em;
+}
+
+h3 {
+  font-size: 1.8em;
+}
+
+/* Seções com fundo preto */
+.portfolio {
+  background-color: #ffffff;
+  color: var(--cor-fundo);
+}
+
+.contact {
+  background-color: rgb(0, 0, 0);
+  color: black;
+}
+
+
+.portfolio h2, 
+.portfolio p, 
+.portfolio a, 
+.portfolio h3{
+  color: rgb(0, 0, 0) !important;
+
+}
+
+.contact h2,
+.contact p, 
+.contact a,
+.contact h3 {
+  color: rgb(255, 255, 255) !important;
+
+}
+
+/* Botão de contato */
+.btn-contato {
+  background: var(--cor-preto);
+  color: var(--cor-fundo);
+  padding: 1em 2.5em;
+  margin-top: 2em;
+  border: 2px solid var(--cor-preto);
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-contato:hover {
+  background: var(--cor-preto);
+  color: var(--cor-fundo);
+}
+
+.social-links {
+  margin-top: 3em;
+}
+
+.social-links a {
+  color: var(--cor-fundo);
+  margin: 0 1em;
+  display: inline-block;
+}
+
+/* Efeito flutuante visível */
+.social-links a {
+  will-change: transform;
+}
+
+footer {
+  background: #000;
+  color: var(--cor-destaque);
+  padding: 2em 0;
+  text-align: center;
+  font-size: 0.9em;
+}
+
+header {
+  background-color: transparent;
+  padding: 1em 0;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2em;
+  flex-wrap: wrap;
+}
+
+.logo img {
+  height: 35px;
+  width: auto;
+}
+
+.bemvindo {
+  color: white;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav ul li {
+  margin-left: 2em;
+}
+
+nav ul li a {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cor-fundo);
+}
+
+nav ul li a:hover {
+  color: var(--cor-destaque);
+}
+
+section {
+  padding: 6em 0;
+  text-align: center;
+  position: relative;
+  width: 100%;
+}
+
+.content-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2em;
+}
+
+.hero {
+  height: 120vh; /* Alterado para 120% da altura da viewport */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.7);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* imagem à esquerda, texto à direita */
+  gap: 3em;
+  align-items: center;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 1em;
+    text-align: center;
+  }
+}
+
+.profile-pic {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--cor-destaque);
+}
+
+.logo-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2em;
+  padding: 2em;
+}
+
+.logo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5em;
+  }
+
+  h2 {
+    font-size: 2em;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    flex-direction: column;
+    width: 100%;
+    padding-top: 1em;
+  }
+
+  nav ul li {
+    margin: 0.5em 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .logo-gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+.section-animate {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.mouse-trail-element {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.1) 80%);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s ease-out, opacity 0.3s ease-out;
+    opacity: 0.8;
+    z-index: 9999;
+}
+
+h2 span {
+  white-space: pre;
+}
+
+/* Animação suave para links do menu ao serem focados (acessibilidade) */
+nav ul li a:focus {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 3px;
+  color: var(--cor-destaque);
+}
+
+/* Efeito hover nos logos do portfólio */
+.logo-item img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* Transição para suavizar transformações */
+.logo-item img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Botão contato: efeito hover mais visível */
+.btn-contato:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-preto);
+  border-color: var(--cor-destaque);
+  cursor: pointer;
+}
+
+/* Melhorar espaçamento do footer */
+footer p {
+  margin: 0;
+}
+
+/* Espaçamento entre redes sociais */
+.social-links a {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: var(--cor-destaque);
+  text-decoration: underline;
+}
+
+/* Pequena melhoria para o texto da seção sobre */
+.about-text p {
+  font-size: 1.1em;
+  line-height: 1.7;
+  color: white;
+}
+
+/* Pequena margem para o título do contato */
+.vamos {
+  margin-bottom: 0.5em;
+}
+
+/* Botão de menu (hamburguer) */
+.menu-toggle {
+  display: none;
+  position: absolute;
+  right: 10px;
+  top: 15px;
+  font-size: 2em;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+
+/* Mostrar o botão no mobile */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Menu de navegação padrão (desktop) */
+.nav-menu {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Menu escondido no mobile */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background-color: #000;
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    width: 150px;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1000;
+  }
+
+  /* Menu ativo - mostrar */
+  .nav-menu.active {
+    display: flex;
+  }
+}
+
+nav ul li {
+  list-style: none;
+}
+
+nav ul li a {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cor-fundo);
+  display: block;
+  padding: 0.5em 1em;
+}
+
+nav ul li a:hover {
+  color: var(--cor-destaque);
+}
+
+/* Ajuste para que o nav tenha position relative para posicionar menu absoluto */
+nav {
+  position: relative;
+}
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 1em;
+    text-align: center;
+  }
+
+  .profile-pic {
+    width: 150px;
+    height: 150px;
+  }
+
+  .logo-gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1em;
+  }
+
+  section {
+    padding: 4em 1em;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  .hero {
+    height: 80vh;
+    padding: 2em 1em;
+  }
+
+  .hero-text-overlay {
+    text-align: center;
+    padding: 1em;
+  }
+
+  .social-links a {
+    margin: 0 0.5em;
+    font-size: 0.9em;
+  }
+
+  .btn-contato {
+    padding: 0.8em 1.5em;
+    font-size: 0.8em;
+  }
+
+
+@media (max-width: 480px) {
+  .profile-pic {
+    width: 120px;
+    height: 120px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  h2 {
+    font-size: 1.3em;
+  }
+
+  .logo-gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+
+  .hero {
+    height: 60vh;
+  }
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 60px; /* ou ajusta conforme a altura do header */
+  left: 0;
+  width: 100%;
+  background-color: transparent;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+.menu.active {
+  display: flex;
+}
+
+nav ul.show-menu {
+    display: flex;
+}
+
+nav {
+    position: relative;
+}
+
+@font-face {
+  font-display: block;
+  font-family: Mori;
+  font-style: normal;
+  font-weight: 600;
+  src: url(https://assets.codepen.io/16327/PPMori-Regular.woff) format("woff");
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  /* Removido overflow: hidden; para permitir o scroll do smoother */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Mori";
+  background: #0e100f;
+  text-align: center;
+  color: #dfdcff;
+  line-height: 1;
+}
+
+.text-scramble__content {
+  font-size: max(2rem, min(5.69579vw + 0.665049rem, 3rem));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-top: max(2rem, min(2.0712vw + 1.51456rem, 4rem));
+  padding-bottom: 1.1em;
+  position: relative;
+}
+
+.text-scramble__text {
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.text-scramble__text span {
+  word-break: break-word;
+}
+
+.text-scramble__text img {
+  display: inline-block;
+  height: 0.9em;
+  width: auto;
+}
